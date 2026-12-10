@@ -13,4 +13,4 @@ CSE-AIML | 1st Sem | Aspiring AI Engineer
 
 ## Links
 - GitHub: https://github.com/Deekshith160908
-- Portfolio Live: https://deekshith160908.github.io/portfolio/
+
