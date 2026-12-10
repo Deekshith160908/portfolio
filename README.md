@@ -1,7 +1,5 @@
-# portfolio
-My Personal Portfolio | CSE-AIML Student | GreenHorizon + Off Grid Mesh | Python + Web Dev
 # Hi, I'm Deekshith 👋
-CSE-AIML | 1st Sem | Aspiring AI Engineer
+My Personal Portfolio | CSE-AIML Student | GreenHorizon + Off Grid Mesh | Python + Web Dev | Aspiring AI Engineer
 
 ## Live Projects
 - 🌱 GreenHorizon - Sustainable Living Website
