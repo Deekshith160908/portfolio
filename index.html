@@ -5,65 +5,121 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Arial; background: #0f172a; color: white; padding: 20px; }
+        body { font-family: 'Segoe UI', Arial; background: #0f172a; color: white; padding: 20px; transition: 0.3s; }
+        body.light { background: #f1f5f9; color: black; }
         .container { max-width: 600px; margin: auto; }
-        .header { text-align: center; padding: 40px 0 20px; }
-        .header h1 { font-size: 36px; }
+        .header { text-align: center; padding: 30px 0 10px; }
+        .header h1 { font-size: 34px; }
         .header p { color: #94a3b8; margin-top: 8px; }
         .badge { display: inline-block; background: #22c55e; color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; margin: 10px 5px; }
-        .badge.blue { background: #3b82f6; }
-        .card { background: white; color: black; padding: 20px; border-radius: 20px; margin: 15px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: 0.3s; }
-        .card:hover { transform: translateY(-5px); }
+        .top-btn { background: white; color: black; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .filter-btn { background: #1e293b; color: white; border: 1px solid #334155; padding: 8px 15px; border-radius: 20px; cursor: pointer; margin: 5px; }
+        .filter-btn.active { background: #22c55e; }
+        .card { background: white; color: black; padding: 20px; border-radius: 20px; margin: 15px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .card h3 { font-size: 20px; }
         .card p { color: #475569; margin: 8px 0; font-size: 14px; }
         .live { background: #22c55e; color: white; padding: 2px 8px; border-radius: 5px; font-size: 11px; }
         .btn { display: inline-block; background: #22c55e; color: white; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 10px; }
         .btn.dark { background: black; }
-        .skills { text-align: center; margin: 20px 0; }
-        .skills span { background: #1e293b; padding: 8px 12px; border-radius: 20px; display: inline-block; margin: 5px; font-size: 13px; border: 1px solid #334155; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: 1px solid #cbd5e1; }
         .footer { text-align: center; color: #94a3b8; font-size: 12px; margin: 30px 0; }
     </style>
 </head>
 <body>
     <div class="container">
+        <div style="text-align:right;">
+            <button class="top-btn" onclick="toggleMode()">🌙 Dark / ☀️ Light</button>
+        </div>
+
         <div class="header">
             <h1>Hi, I'm Deekshith 👋</h1>
             <p>CSE-AIML | 1st Sem | Aspiring AI Engineer</p>
             <span class="badge">Available for Internships</span>
-            <span class="badge blue">Bengaluru, India</span>
-        </div>
-
-        <div style="text-align:center;">
+            <br>
             <a class="btn" href="https://github.com/Deekshith160908">GitHub</a>
-            <a class="btn dark" href="https://portfolio-zrv4.vercel.app/">My Portfolio</a>
         </div>
 
-        <h2 style="margin-top:30px;">My Live Projects</h2>
+        <h2 style="margin-top:20px;">My Live Projects</h2>
+        <div>
+            <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+            <button class="filter-btn" onclick="filterProjects('live', this)">Live Websites</button>
+            <button class="filter-btn" onclick="filterProjects('python', this)">Python</button>
+        </div>
 
-        <div class="card">
+        <div class="card project live-project">
             <h3>🌱 GreenHorizon Agronomy <span class="live">LIVE</span></h3>
             <p>Smart farming for a sustainable future. Crop guide, weather tips, soil & water management.</p>
             <a class="btn" href="https://greenhorizon-agronomy-7wlk.vercel.app/">Visit Site →</a>
         </div>
 
-        <div class="card">
+        <div class="card project live-project">
             <h3>📡 Off Grid Mesh <span class="live">LIVE</span></h3>
             <p>Offline communication without internet. Works when network fails.</p>
             <a class="btn" href="#">Visit Site →</a>
         </div>
 
-        <div class="card">
+        <div class="card project python-project">
             <h3>🐍 Python Journey</h3>
-            <p>Day 1 to Day 8 - From Mark Calculator to BikeGuard App. Functions, Lists, Dictionaries, Files.</p>
+            <p>Day 1 to Day 8 - From Mark Calculator to BikeGuard App.</p>
             <a class="btn dark" href="https://github.com/Deekshith160908/python-learning-journey">View Code →</a>
         </div>
 
-        <div class="skills">
-            <h3 style="margin-bottom:10px;">Skills</h3>
-            <span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub</span><span>C</span>
+        <h2 style="margin-top:20px;">Contact Me</h2>
+        <div class="card">
+            <input type="text" id="name" placeholder="Your Name">
+            <input type="text" id="msg" placeholder="Your Message">
+            <button class="btn" onclick="sendMsg()">Send Message</button>
+            <p id="thanks" style="color:green; font-weight:bold; margin-top:10px;"></p>
         </div>
 
-        <div class="footer">Made by Deekshith | CSE-AIML | 2026</div>
+        <div class="footer">Made by Deekshith | CSE-AIML | 2026 | <span id="count">0</span> people visited</div>
     </div>
+
+<script>
+    // 1. Dark / Light Mode
+    function toggleMode() {
+        document.body.classList.toggle('light');
+    }
+
+    // 2. Filter Projects
+    function filterProjects(type, btn) {
+        let allBtns = document.querySelectorAll('.filter-btn');
+        allBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        let live = document.querySelectorAll('.live-project');
+        let py = document.querySelectorAll('.python-project');
+
+        if (type === 'all') {
+            live.forEach(c => c.style.display = 'block');
+            py.forEach(c => c.style.display = 'block');
+        }
+        if (type === 'live') {
+            live.forEach(c => c.style.display = 'block');
+            py.forEach(c => c.style.display = 'none');
+        }
+        if (type === 'python') {
+            live.forEach(c => c.style.display = 'none');
+            py.forEach(c => c.style.display = 'block');
+        }
+    }
+
+    // 3. Contact Form + Visitor Counter
+    function sendMsg() {
+        let name = document.getElementById('name').value;
+        if (name === "") {
+            alert("Please enter your name!");
+        } else {
+            document.getElementById('thanks').innerText = "Thank you " + name + "! I will reply soon ✅";
+        }
+    }
+
+    // Visitor Count - increases every time page loads
+    let visits = localStorage.getItem('visits');
+    if (!visits) visits = 0;
+    visits++;
+    localStorage.setItem('visits', visits);
+    document.getElementById('count').innerText = visits;
+</script>
 </body>
 </html>
