@@ -11,4 +11,4 @@ My Personal Portfolio | CSE-AIML Student | GreenHorizon + Off Grid Mesh | Python
 
 ## Links
 - GitHub: https://github.com/Deekshith160908
-- portfolio: https://portfolio-zrv4.vercel.app/
+
